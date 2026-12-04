@@ -1,27 +1,22 @@
-# Sky Dominator – Ultimate Air Combat 2.0
+# Sky Dominator 2.0
 
-Premium boot screen, custom Sky Dominator insignia/favicon, and the existing 3D hangar and flight gameplay are included. The original aircraft, flight engine, progression, and controls are preserved.
+A browser-based 3D air combat game. Pick one of seven aircraft and a weather mode in the hangar, then launch into the open world. The Controls button lists the keyboard and touchscreen inputs.
 
 ## Run locally
 
-Requirements: Node.js 20.19+ or 22.12+.
+Requirements: Node.js 20.19+ or 22.12+ and a browser with WebGL 2.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Build for Netlify
+## Publish on Netlify
 
-```bash
-npm install
-npm run build
-```
-
-In Netlify, deploy the generated `dist` folder (not the project root). For a manual update, open **Deploys** and drag the new `dist` folder into the manual deploy area.
+The checked-in `netlify.toml` runs `npm run build` and publishes the Vite output in `dist`. No backend or environment variables are required.
 
 ## Notes
 
-- The game is designed for landscape play. On supported mobile browsers, use the in-game fullscreen control; orientation locking is browser/device dependent.
-- Player progress is stored locally in the browser.
-- This project uses Vite + React + TypeScript + Three.js.
+- Landscape is recommended on touchscreens for a wider flight view.
+- Flight score resets on exit. All aircraft are available from the hangar.
+- The site uses Vite, TypeScript, and Three.js.

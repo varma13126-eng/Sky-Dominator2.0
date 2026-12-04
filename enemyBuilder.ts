@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { EnemyKind } from '../types';
-import { createPanelTexture } from '../webglUtils';
+import { EnemyKind } from './types';
+import { createPanelTexture } from './webglUtils';
 
 export interface EnemyVisual {
   group: THREE.Group;

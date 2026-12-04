@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { WeatherMode } from '../types';
-import { createRunwayTexture } from '../webglUtils';
+import { WeatherMode } from './types';
+import { createRunwayTexture } from './webglUtils';
 import { getTerrainHeight, getZoneAt, WORLD_ZONES } from './terrain';
 
 export interface WorldEnvironment {

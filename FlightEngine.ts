@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { getAircraftSpec, getEffectiveStats, getPaintScheme } from './aircraftData';
 import { createEnemyJetAI, EnemyJetAIData, stepEnemyJetAI } from './EnemyFlightAI';
-import { buildEnemyModel, EnemyVisual } from './models/enemyBuilder';
-import { buildJetModel, JetRig, updateJetAnimation } from './models/jetBuilder';
+import { buildEnemyModel, EnemyVisual } from './enemyBuilder';
+import { buildJetModel, JetRig, updateJetAnimation } from './jetBuilder';
 import { SoundEngine } from './soundEngine';
 import {
   AircraftId,
@@ -21,8 +21,8 @@ import {
   detectSoftwareWebGL,
   scheduleSoftwareFrame,
 } from './webglUtils';
-import { buildOpenWorld, WorldEnvironment } from './world/openWorld';
-import { getTerrainHeight, WORLD_ZONES } from './world/terrain';
+import { buildOpenWorld, WorldEnvironment } from './openWorld';
+import { getTerrainHeight, WORLD_ZONES } from './terrain';
 
 export interface FlightInputState {
   joyX: number; // -1..1 (right = +1, left = -1)
@@ -298,6 +298,7 @@ export class FlightEngine {
     window.addEventListener('resize', this.handleResize);
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
+    window.addEventListener('blur', this.clearInput);
 
     this.lastTime = performance.now();
     this.loop();
@@ -313,7 +314,11 @@ export class FlightEngine {
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
+    if (e.metaKey || e.altKey || (e.ctrlKey && e.code !== 'ControlLeft' && e.code !== 'ControlRight')) return;
+    if (e.target instanceof HTMLElement && e.target.closest('button, input, select') && e.code === 'Space') return;
+    if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Escape') e.preventDefault();
     this.keys.add(e.code);
+    if (e.repeat) return;
     if (e.code === 'KeyF' || e.code === 'KeyE') {
       this.fireNormalMissile();
     } else if (e.code === 'KeyR' || e.code === 'KeyQ') {
@@ -333,9 +338,17 @@ export class FlightEngine {
     this.keys.delete(e.code);
   };
 
+  private clearInput = () => {
+    this.keys.clear();
+    this.input.joyX = this.input.joyY = this.input.swipeX = this.input.swipeY = 0;
+    this.input.firingGun = this.input.accelerating = this.input.decelerating = false;
+    this.input.climbing = this.input.diving = false;
+  };
+
   public setPaused(paused: boolean) {
     this.isPaused = paused;
-    this.sound.updateEngine(0, !paused);
+    if (paused) this.clearInput();
+    this.sound.updateEngine(0, false);
     this.pushHud(true);
   }
 
@@ -1515,6 +1528,7 @@ export class FlightEngine {
     window.removeEventListener('resize', this.handleResize);
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
+    window.removeEventListener('blur', this.clearInput);
 
     this.sound.updateEngine(0, false);
 
