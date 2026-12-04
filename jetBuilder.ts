@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { AircraftSpec, PaintScheme } from '../types';
-import { createPanelTexture } from '../webglUtils';
+import { AircraftSpec, PaintScheme } from './types';
+import { createPanelTexture } from './webglUtils';
 
 export interface JetRig {
   root: THREE.Group;

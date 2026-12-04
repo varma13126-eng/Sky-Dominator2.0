@@ -2,25 +2,112 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="screen-orientation" content="landscape" />
-    <title>Sky Dominator – Ultimate Air Combat</title>
-    <meta name="theme-color" content="#071321" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sky Dominator 2.0 — Air Combat Simulator</title>
+    <meta name="theme-color" content="#101214" />
     <link rel="icon" type="image/svg+xml" href="/skyd-logo.svg" />
-    <meta name="description" content="A 3D open-world fighter jet combat game built for horizontal mobile and desktop play with 7 detailed jets, homing missiles, special warheads, dynamic weather, and naval, air, and ground enemies." />
-    <meta property="og:title" content="Sky Dominator – Ultimate Air Combat" />
-    <meta property="og:description" content="Pilot 7 detailed 3D fighter jets across a massive open world of oceans, mountains, deserts, and military bases." />
+    <meta name="description" content="Take the controls of seven fighter jets in Sky Dominator, a 3D air combat game you can play in your browser." />
+    <meta property="og:title" content="Sky Dominator 2.0 — Air Combat Simulator" />
+    <meta property="og:description" content="Choose your fighter and fly over mountains, deserts and open ocean in this 3D browser game." />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#070B12] text-slate-100 overflow-hidden select-none touch-none">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header id="top" class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Sky Dominator home">
+          <svg class="brand-icon" viewBox="0 0 38 38" aria-hidden="true"><path d="M19 5 22 15 34 23 34 26 22 22 21 29 25 32 19 31 13 32 17 29 16 22 4 26 4 23 16 15Z" fill="currentColor"/><path d="M2 11V2h9m16 0h9v9M2 27v9h9m16 0h9v-9" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".58"/></svg>
+          <span>SKY <strong>DOMINATOR</strong><small>AIR COMBAT SIMULATOR</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#hangar">Hangar</a>
+          <button class="text-button" type="button" data-controls>Controls</button>
+        </nav>
+        <span class="version"><i></i> EDITION 2.0</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-art" src="/flight-art.svg" alt="" width="1040" height="590" fetchpriority="high" />
+        <div class="hero-shade"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> OPEN-WORLD AIR COMBAT</p>
+          <h1 id="hero-title">OWN THE<br /><em>SKY.</em></h1>
+          <p class="hero-description">Take the stick in an open-world air combat game. Pick your fighter and fly over mountain ridges, desert airfields, and open ocean.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-launch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8Z" fill="currentColor"/></svg> Launch Flight</button>
+            <a class="button button-secondary" href="#hangar">Explore Hangar <span aria-hidden="true">↘</span></a>
+          </div>
+          <p class="hero-note">PLAY IN YOUR BROWSER <span></span> NO DOWNLOAD</p>
+        </div>
+        <div class="art-readout" aria-hidden="true"><div class="readout-cross">+</div><span>FIG. 01 / AIRFRAME</span><strong>F-22 RAPTOR</strong></div>
+      </section>
+
+      <div class="telemetry" aria-label="Game features">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2 7 8 6v2l-8-3-1 5 3 2v1l-4-1-4 1v-1l3-2-1-5-8 3v-2l8-6z"/></svg><span><strong>07</strong> PLAYABLE AIRCRAFT</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 4 5 12 0 16-5-4-5-12 0-16Z"/></svg><span><strong>3D</strong> OPEN WORLD</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4 4 0 0 1 1-8 5 5 0 0 1 9 1 3.5 3.5 0 1 1 3 7M12 13l-2 4h4l-2 4"/></svg><span><strong>05</strong> WEATHER MODES</span></div>
+      </div>
+
+      <section class="hangar" id="hangar" aria-labelledby="hangar-title">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span></span> 01 / THE HANGAR</p><h2 id="hangar-title">SELECT YOUR AIRCRAFT</h2></div>
+          <label class="weather-label" for="weather">FLIGHT CONDITIONS<select id="weather"><option value="dynamic">Dynamic weather</option><option value="clear">Clear skies</option><option value="sunset">Sunset</option><option value="night">Night</option><option value="storm">Storm</option></select></label>
+        </div>
+        <div id="aircraft-list" class="aircraft-list" role="group" aria-label="Choose an aircraft"></div>
+        <div class="aircraft-detail">
+          <div class="detail-intro" aria-live="polite"><p class="eyebrow" id="aircraft-role"></p><h3 id="aircraft-name"></h3><p id="aircraft-description"></p></div>
+          <div class="ratings" id="ratings"></div>
+          <button class="button button-primary detail-launch" type="button" data-launch>Fly This Aircraft <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell"><span>SKY DOMINATOR <strong>/</strong> EDITION 2.0</span><span>DESKTOP + TOUCH CONTROLS</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+    <dialog id="controls-dialog" class="controls-dialog" aria-labelledby="controls-title">
+      <div class="dialog-heading"><div><p class="eyebrow"><span></span> FLIGHT BRIEFING</p><h2 id="controls-title">FLIGHT CONTROLS</h2></div><form method="dialog"><button type="submit" class="icon-button" aria-label="Close flight controls" autofocus>×</button></form></div>
+      <dl class="key-guide">
+        <div><dt>Pitch and roll</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</dd></div>
+        <div><dt>Throttle up / down</dt><dd><kbd>Shift</kbd> / <kbd>X</kbd></dd></div>
+        <div><dt>Fire gun</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Missile / special</dt><dd><kbd>F</kbd> / <kbd>R</kbd></dd></div>
+        <div><dt>Camera / landing gear</dt><dd><kbd>C</kbd> / <kbd>G</kbd></dd></div>
+        <div><dt>Pause / resume</dt><dd><kbd>P</kbd> or <kbd>Esc</kbd></dd></div>
+      </dl>
+      <p class="touch-note">On a touchscreen, drag the on-screen stick to steer. Hold the throttle and gun buttons, or tap a target marker to lock on.</p>
+    </dialog>
+
+    <section id="flight" class="flight" aria-label="Flight simulator" hidden>
+      <div id="flight-canvas" class="flight-canvas" tabindex="-1" aria-label="Flight view"></div>
+      <div class="flight-vignette" aria-hidden="true"></div>
+      <div class="flight-top">
+        <div class="flight-heading"><p class="eyebrow"><span></span> LIVE FLIGHT</p><strong id="flight-aircraft"></strong></div>
+        <div class="flight-actions">
+          <button id="flight-camera" class="icon-button" type="button" title="Change camera (C)">Camera</button>
+          <button id="flight-sound" class="icon-button" type="button" aria-pressed="false">Mute</button>
+          <button id="flight-pause" class="icon-button" type="button" aria-pressed="false">Pause</button>
+          <button id="flight-exit" class="icon-button" type="button">Exit Flight</button>
+        </div>
+      </div>
+      <div id="flight-hud" class="flight-hud" hidden>
+        <div class="flight-readings"><div><small>AIRSPEED</small><strong id="hud-speed">—</strong> KT</div><div><small>HEADING</small><strong id="hud-heading">—</strong>°</div><div><small>ALTITUDE</small><strong id="hud-altitude">—</strong> M</div></div>
+        <div id="flight-targets" class="flight-targets"></div><div class="reticle" aria-hidden="true"></div>
+        <div id="hud-warning" class="flight-warning"></div>
+        <div class="flight-status"><div><span id="hud-weather"></span><span id="hud-weapons"></span></div><div><span id="hud-health"></span><span id="hud-score"></span></div></div>
+        <div class="touch-controls">
+          <div class="touch-left"><div class="throttle"><button class="icon-button" type="button" data-hold="accelerating" aria-label="Increase throttle">+</button><button class="icon-button" type="button" data-hold="decelerating" aria-label="Decrease throttle">−</button></div><div id="flight-stick" class="flight-stick" aria-hidden="true"><i></i></div></div>
+          <div class="touch-right"><button class="icon-button" type="button" data-hold="firingGun">Gun</button><button class="icon-button" id="flight-missile" type="button">Missile</button><button class="icon-button" id="flight-special" type="button">Special</button></div>
+        </div>
+      </div>
+      <div id="flight-message" class="flight-message" role="status">Preparing flight…</div>
+    </section>
+    <noscript><p class="noscript">Enable JavaScript to select an aircraft and launch the simulator.</p></noscript>
+    <script type="module" src="/main.ts"></script>
   </body>
 </html>
 
